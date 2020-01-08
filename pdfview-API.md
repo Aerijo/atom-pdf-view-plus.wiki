@@ -2,7 +2,7 @@
 
 The following describes the public interface provided by the `pdfview` [service](https://flight-manual.atom.io/behind-atom/sections/interacting-with-other-packages-via-services/). This service allows packages to subscribe to events on PDFs open in Atom, such as clicks, and to trigger actions such as scrolling to a position.
 
-Other PDF providing / using packages are encouraged to contribute to this service API (please raise an issue with the suggestion first). 
+Other PDF providing / using packages are encouraged to contribute to this service API (please raise an issue with the suggestion first). The goal is to define something that is useful for PDF requiring packages (e.g., `atom-latex`), but also reasonable for PDF providing packages (e.g., this one) to implement.
 
 
 ## Setup
