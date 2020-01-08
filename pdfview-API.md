@@ -56,7 +56,7 @@ The entry point of the service; the function registered as the consumer is passe
 An interface to a single open PDF, similar to an Atom TextEditor. 
 
 - `onDidClick(cb: (pos: PdfClick) => void)`
-  - Subscribes a callback to click events on this editor. This is only guaranteed to fire when the click is on a PDF page. The callback is passed a [`PdfClick`] as the first argument, representing the location of the click. 
+  - Subscribes a callback to click events on this editor. This is only guaranteed to fire when the click is on a PDF page. The callback is passed a [`PdfClick`] as the first argument, representing the location of the click and potentially some other contextual information. 
   - This should not fire on a double click (see `onDidDoubleClick` for this).
 - `onDidDoubleClick(cb: (pos: PdfClick) => void)`
   - Same as `onDidClick`, but only triggers on a double click.
