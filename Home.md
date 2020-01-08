@@ -1,5 +1,3 @@
-## Service API
+Welcome to the `pdf-view-plus` wiki page
 
-### `pdfview@0.0.0`
-
-Foo
+- [Provider API](api)
