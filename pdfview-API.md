@@ -81,7 +81,7 @@ A location on a PDF, specified by page number and PDF points from the bottom lef
   - The vertical offset in PDF points from the bottom left corner. Increases upwards.
 
 #### PdfPositionWithDimen (extends [`PdfPosition`])
-A location on a PDF that also includes the width and height of the page in PDF points
+A location on a PDF that also includes the width and height of the page in PDF points. This, with the `x` and `y` values, can be used to derive the relative location on the page.
 
 - `width`
   - The total width of the page
