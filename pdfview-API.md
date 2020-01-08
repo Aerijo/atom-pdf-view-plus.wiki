@@ -61,7 +61,7 @@ An interface to a single open PDF, similar to an Atom TextEditor.
 - `onDidDoubleClick(cb: (pos: PdfClick) => void)`
   - Same as `onDidClick`, but only triggers on a double click.
 - `scrollToPosition(pos: PdfPosition)`
-  - Focuses the PDF on the provided position. The exact location of the focus (centred, top left, etc) is not specified.
+  - Focuses the PDF on the provided [`PdfPosition`]. The exact location of the focus (centred, top left, etc) is not specified.
   - TODO: Add optional param as second argument to configure focus location & specify default
   
 #### PdfClick
