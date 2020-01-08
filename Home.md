@@ -1,3 +1,3 @@
-Welcome to the `pdf-view-plus` wiki page
+Welcome to the `pdf-view-plus` wiki landing page
 
-- [Provider API](pdfview-API)
+- [[pdfview API]]: Interact with opened PDFs via packages
