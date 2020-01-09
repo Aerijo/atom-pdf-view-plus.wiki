@@ -42,43 +42,62 @@ Opening a PDF and the dev console, every time you click the page you should see 
 
 ## Versions
 
-### v0.0.0
+### v0.1.0
 
 #### PdfEvents
+The entry point of the service; the function registered as the consumer is passed a [`PdfEvents`] object as the first argument.
 
-The entry point of the service; the function registered as the consumer is passed a [`PdfEvents`] object as the first argument
+> NOTE: This, and all following objects, are only interfaces. They do not imply a particular result for `typeof`, `instanceof`, `constructor.name`, etc. The only guarantee of a package providing this service is that these properties exist and function as described.
 
-- `onDidOpenPdf(cb: (pdf: PdfEditor => void))`
-  - This method takes a callback and calls it once on every current PDF, and on every future PDF upon opening. The callback is passed a [`PdfEditor`] as the first argument, which represents the corresponding open PDF.
+- `observePdfViews(cb: (pdf: PdfView => void))`
+  - This method takes a callback and calls it once on every current PDF, and on every future PDF upon opening. The callback is passed a [`PdfView`] as the first argument, which represents the corresponding open PDF.
+- `onDidOpenPdfView(cb: (pdf: PdfView => void))`
+  - Same as `PdfEvents#observePdfViews`, but is only called on PDFs opened after the consumer has registered.
 
 
-#### PdfEditor
-An interface to a single open PDF, similar to an Atom TextEditor. 
+#### PdfView
+An interface to a single open PDF, similar to an Atom TextEditor.
 
-- `onDidClick(cb: (pos: PdfClick) => void)`
-  - Subscribes a callback to click events on this editor. This is only guaranteed to fire when the click is on a PDF page. The callback is passed a [`PdfClick`] as the first argument, representing the location of the click and potentially some other contextual information. 
-  - This should not fire on a double click (see `onDidDoubleClick` for this).
-- `onDidDoubleClick(cb: (pos: PdfClick) => void)`
+- `onDidInteract(cb: (evt: PdfMouseEvent) => void)`
+  - Subscribes to an event the viewer treats as mouse "interaction". Use this to leave interpretation of interaction up to viewer instead of consumer.
+  - E.g., viewers might make it equivalent to `onDidClick`, or `onDidClick` with the <kbd>ctrl</kbd> key pressed.
+  - This event should be fired in addition to the interactions regular event.
+- `onDidClick(cb: (evt: PdfMouseEvent) => void)`
+  - Subscribes a callback to click events on this editor. This is only guaranteed to fire when the click is on a PDF page. The callback is passed a [`PdfMouseEvent`] as the first argument, representing the location of the click and other contextual information.
+  - This will fire twice before a double click. See the [dblclick](https://developer.mozilla.org/en-US/docs/Web/API/Element/dblclick_event) documentation for what is expected behaviour.
+  - This need not fire when panning the display with the mouse. More precisely, if the mousedown and mouseup are in different locations during panning, it need not fire.
+- `onDidDoubleClick(cb: (evt: PdfMouseEvent) => void)`
   - Same as `onDidClick`, but only triggers on a double click.
 - `scrollToPosition(pos: PdfPosition)`
   - Focuses the PDF on the provided [`PdfPosition`]. The exact location of the focus (centred, top left, etc) is not specified.
   - TODO: Add optional param as second argument to configure focus location & specify default
-  
-#### PdfClick
+- `setAutoReload(enabled: boolean)` (default: `true`)
+  - Configures the reload behaviour of the PDF viewer for this PDF. Use `false` to prevent the viewer from automatically reloading the PDF when the file changes. To manually trigger a reload, see `PdfView#reload`. If `true` the viewer may reload the PDF contents automatically. It is possible the viewer may not do so even if enabled, in which case this method is a no-op.
+- `reload(uri?: string)`
+  - Call to trigger a reload of the PDF contents, sourced from the PDF of the provided URI. If the first argument is not provided, the existing URI is used.
+
+#### PdfMouseEvent
 An object representing a click on a PDF
 
 - `position: PdfPositionWithDimen`
   - The location of the click
+- `altKey`
+- `button`
+- `buttons`
+- `ctrlKey`
+- `metaKey`
+- `shiftKey`
+  - For the above, see the [MouseEvent](https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent) documentation. No other properties documented there can be expected.
 
 #### PdfPosition
-A location on a PDF, specified by page number and PDF points from the bottom left
+A location on a PDF, specified by page number and PDF points from the top left
 
 - `pageIndex`
   - The page of the PDF. Pages start at 0.
 - `x`
-  - The horizontal offset in PDF points from the bottom left corner. Increases to the right.
+  - The horizontal offset in PDF points from the top left corner. Increases to the right.
 - `y`
-  - The vertical offset in PDF points from the bottom left corner. Increases upwards.
+  - The vertical offset in PDF points from the top left corner. Increases downwards.
 
 #### PdfPositionWithDimen (extends [`PdfPosition`])
 A location on a PDF that also includes the width and height of the page in PDF points. This, with the `x` and `y` values, can be used to derive the relative location on the page.
@@ -90,7 +109,7 @@ A location on a PDF that also includes the width and height of the page in PDF p
 
 
 [`PdfEvents`]:#PdfEvents
-[`PdfEditor`]:#PdfEditor
-[`PdfClick`]:#PdfClick
+[`PdfView`]:#PdfView
+[`PdfMouseEvent`]:#PdfMouseEvent
 [`PdfPosition`]:#PdfPosition
 [`PdfPositionWithDimen`]:#PdfPositionWithDimen
