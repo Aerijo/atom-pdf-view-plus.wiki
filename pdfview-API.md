@@ -42,31 +42,31 @@ Opening a PDF and the dev console, every time you click the page you should see 
 
 ## Versions
 
-### v0.1.0
+### v0.1.1
 
 #### PdfEvents
-The entry point of the service; the function registered as the consumer is passed a [`PdfEvents`] object as the first argument.
+The entry point of the service; the function registered as the consumer is passed a [`PdfEvents`] object as the first argument. The returned [Disposable](https://flight-manual.atom.io/api/v1.42.0/Disposable/) can be used to unhook the subscription when finished (e.g., when consumer package is disabled). Providers should see the Atom [Emitter](https://flight-manual.atom.io/api/v1.42.0/Emitter/) utility class to easily create these disposables.
 
 > NOTE: This, and all following objects, are only interfaces. They do not imply a particular result for `typeof`, `instanceof`, `constructor.name`, etc. The only guarantee of a package providing this service is that these properties exist and function as described.
 
-- `observePdfViews(cb: (pdf: PdfView => void))`
+- `observePdfViews(cb: (pdf: PdfView => void)): Disposable`
   - This method takes a callback and calls it once on every current PDF, and on every future PDF upon opening. The callback is passed a [`PdfView`] as the first argument, which represents the corresponding open PDF.
-- `onDidOpenPdfView(cb: (pdf: PdfView => void))`
+- `onDidOpenPdfView(cb: (pdf: PdfView => void)): Disposable`
   - Same as `PdfEvents#observePdfViews`, but is only called on PDFs opened after the consumer has registered.
 
 
 #### PdfView
-An interface to a single open PDF, similar to an Atom TextEditor.
+An interface to a single open PDF, similar to an Atom TextEditor. The returned Disposables can be used to unsubscribe to the events.
 
-- `onDidInteract(cb: (evt: PdfMouseEvent) => void)`
+- `onDidInteract(cb: (evt: PdfMouseEvent) => void): Disposable`
   - Subscribes to an event the viewer treats as mouse "interaction". Use this to leave interpretation of interaction up to viewer instead of consumer.
   - E.g., viewers might make it equivalent to `onDidClick`, or `onDidClick` with the <kbd>ctrl</kbd> key pressed.
   - This event should be fired in addition to the interactions regular event.
-- `onDidClick(cb: (evt: PdfMouseEvent) => void)`
+- `onDidClick(cb: (evt: PdfMouseEvent) => void): Disposable`
   - Subscribes a callback to click events on this editor. This is only guaranteed to fire when the click is on a PDF page. The callback is passed a [`PdfMouseEvent`] as the first argument, representing the location of the click and other contextual information.
   - This will fire twice before a double click. See the [dblclick](https://developer.mozilla.org/en-US/docs/Web/API/Element/dblclick_event) documentation for what is expected behaviour.
   - This need not fire when panning the display with the mouse. More precisely, if the mousedown and mouseup are in different locations during panning, it need not fire.
-- `onDidDoubleClick(cb: (evt: PdfMouseEvent) => void)`
+- `onDidDoubleClick(cb: (evt: PdfMouseEvent) => void): Disposable`
   - Same as `onDidClick`, but only triggers on a double click.
 - `scrollToPosition(pos: PdfPosition)`
   - Focuses the PDF on the provided [`PdfPosition`]. The exact location of the focus (centred, top left, etc) is not specified.
