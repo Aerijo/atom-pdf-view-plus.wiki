@@ -42,7 +42,7 @@ Opening a PDF and the dev console, every time you click the page you should see 
 
 ## Versions
 
-### v0.1.1
+### v0.1.2
 
 #### PdfEvents
 The entry point of the service; the function registered as the consumer is passed a [`PdfEvents`] object as the first argument. The returned [Disposable](https://flight-manual.atom.io/api/v1.42.0/Disposable/) can be used to unhook the subscription when finished (e.g., when consumer package is disabled). Providers should see the Atom [Emitter](https://flight-manual.atom.io/api/v1.42.0/Emitter/) utility class to easily create these disposables.
@@ -94,13 +94,13 @@ A location on a PDF, specified by page number and PDF points from the top left
 
 - `pageIndex`
   - The page of the PDF. Pages start at 0.
-- `x`
+- `pointX`
   - The horizontal offset in PDF points from the top left corner. Increases to the right.
-- `y`
+- `pointY`
   - The vertical offset in PDF points from the top left corner. Increases downwards.
 
 #### PdfPositionWithDimen (extends [`PdfPosition`])
-A location on a PDF that also includes the width and height of the page in PDF points. This, with the `x` and `y` values, can be used to derive the relative location on the page.
+A location on a PDF that also includes the width and height of the page in PDF points. This, with the `pointX` and `pointY` values, can be used to derive the relative location on the page.
 
 - `width`
   - The total width of the page
