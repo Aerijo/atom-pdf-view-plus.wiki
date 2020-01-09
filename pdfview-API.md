@@ -13,7 +13,7 @@ An example of how to interact with it via a package is as follows.
 "consumedServices": {
   "pdfview": {
     "versions": {
-      "0.0.0": "consumePdfview"
+      "0.1.3": "consumePdfview"
     }
   }
 }
@@ -42,7 +42,7 @@ Opening a PDF and the dev console, every time you click the page you should see 
 
 ## Versions
 
-### v0.1.2
+### v0.1.3
 
 #### PdfEvents
 The entry point of the service; the function registered as the consumer is passed a [`PdfEvents`] object as the first argument. The returned [Disposable](https://flight-manual.atom.io/api/v1.42.0/Disposable/) can be used to unhook the subscription when finished (e.g., when consumer package is disabled). Providers should see the Atom [Emitter](https://flight-manual.atom.io/api/v1.42.0/Emitter/) utility class to easily create these disposables.
@@ -53,11 +53,16 @@ The entry point of the service; the function registered as the consumer is passe
   - This method takes a callback and calls it once on every current PDF, and on every future PDF upon opening. The callback is passed a [`PdfView`] as the first argument, which represents the corresponding open PDF.
 - `onDidOpenPdfView(cb: (pdf: PdfView => void)): Disposable`
   - Same as `PdfEvents#observePdfViews`, but is only called on PDFs opened after the consumer has registered.
+- TODO: Offer way to directly open / retrieve specific PDF? And does opening with this method trigger the subscriptions, or is it only visible to the one that requested it be opened?
 
 
 #### PdfView
 An interface to a single open PDF, similar to an Atom TextEditor. The returned Disposables can be used to unsubscribe to the events.
 
+- `getPath()`
+  - Returns the absolute path of the PDF file, or `undefined` if it does not exist
+- `getUrl()`
+  - Returns a URL of the PDF file compatible with NodeJS `url` module (WHATWG).
 - `onDidInteract(cb: (evt: PdfMouseEvent) => void): Disposable`
   - Subscribes to an event the viewer treats as mouse "interaction". Use this to leave interpretation of interaction up to viewer instead of consumer.
   - E.g., viewers might make it equivalent to `onDidClick`, or `onDidClick` with the <kbd>ctrl</kbd> key pressed.
