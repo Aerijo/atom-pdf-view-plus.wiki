@@ -112,7 +112,7 @@ A location on a PDF, specified by page number and PDF points from the pages User
 - `pointX`
   - The horizontal offset in PDF points User Space origin. Increases to the right.
 - `pointY`
-  - The vertical offset in PDF points from the User Space origin. Increases downwards.
+  - The vertical offset in PDF points from the User Space origin. Increases upwards.
 
 #### PdfPositionWithDimen (extends [`PdfPosition`])
 A location on a PDF that also includes the width and height of the page Crop Box in PDF points. This, with the `pointX` and `pointY` values, can typically be used to derive the relative location on the page from any corner.
