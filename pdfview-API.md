@@ -53,9 +53,9 @@ After reloading, every time you click the page you should see the event logged i
 #### PdfEvents
 The entry point of the service; the function registered as the consumer is passed a [`PdfEvents`] object as the first argument. The returned [Disposable](https://flight-manual.atom.io/api/v1.42.0/Disposable/) can be used to unhook the subscription when finished (e.g., when consumer package is disabled). Providers should see the Atom [Emitter](https://flight-manual.atom.io/api/v1.42.0/Emitter/) utility class to easily create these disposables.
 
-- `observePdfViews(cb: (pdf: PdfView => void)): Disposable`
+- `observePdfViews(cb: (pdf: PdfView) => void): Disposable`
   - This method takes a callback and calls it once on every current PDF, and on every future PDF upon opening. The callback is passed a [`PdfView`] as the first argument, which represents the corresponding open PDF.
-- `onDidOpenPdfView(cb: (pdf: PdfView => void)): Disposable`
+- `onDidOpenPdfView(cb: (pdf: PdfView) => void): Disposable`
   - Same as `PdfEvents#observePdfViews`, but is only called on PDFs opened after the consumer has registered.
 
 - To open a specific PDF, it is expected for consumers to use the `atom.workspace.open` method. PDF viewers supporting this service should add an opener for `.pdf` files, and the resolved item must be the `PdfView`. Note that this may open a new view, or return an existing one. If creating a new view, the `observePdfViews` and similar methods will be triggered.
