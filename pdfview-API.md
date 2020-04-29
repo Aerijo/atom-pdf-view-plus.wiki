@@ -46,7 +46,7 @@ After reloading, every time you click the page you should see the event logged i
 
 ## Versions
 
-### v0.2.0
+### v0.2.1
 
 > NOTE: All following objects, are only interfaces. They do not imply a particular result for `typeof`, `instanceof`, `constructor.name`, etc. The only guarantee of a package providing this service is that these properties exist and function as described.
 
@@ -90,6 +90,8 @@ An interface to a single open PDF, similar to an Atom TextEditor. The returned D
   - Configures the reload behaviour of the PDF viewer for this PDF. Use `false` to prevent the viewer from automatically reloading the PDF when the file changes. To manually trigger a reload, see `PdfView#reload`. If `true` the viewer may reload the PDF contents automatically. It is possible the viewer may not do so even if enabled (e.g., if they are incapable), in which case this method is a no-op.
 - `reload()`
   - Call to trigger a reload of the PDF contents.
+- `getDimensions(page: number): Promise<{width: number, height: number}>`
+  - Returns a promise that resolves to the crop box height and width of the provided page. Can be used to convert coordinates between different origins.
 
 #### PdfMouseEvent
 An object representing a click on a PDF
